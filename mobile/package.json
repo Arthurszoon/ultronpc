@@ -1,0 +1,27 @@
+{
+  "name": "ultronpc-mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "*",
+    "@react-native-async-storage/async-storage": "*",
+    "expo": "*",
+    "expo-constants": "*",
+    "expo-haptics": "*",
+    "expo-image-picker": "*",
+    "expo-location": "*",
+    "expo-notifications": "*",
+    "expo-sensors": "*",
+    "expo-status-bar": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*"
+  },
+  "private": true
+}

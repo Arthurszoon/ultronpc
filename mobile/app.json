@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "UltronPC",
+    "slug": "ultronpc",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.ultronpc.store",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.ultronpc.store",
+      "infoPlist": {
+        "NSCameraUsageDescription": "A UltronPC utiliza a câmera para fotografar equipamentos gamers ao cadastrar produtos.",
+        "NSPhotoLibraryUsageDescription": "A UltronPC acessa suas fotos para anexar imagens aos produtos.",
+        "NSLocationWhenInUseUsageDescription": "A UltronPC usa sua localização para calcular o frete expresso."
+      }
+    }
+  }
+}
