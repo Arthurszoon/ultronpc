@@ -216,7 +216,7 @@ function UltronAppContent() {
       if (productId) {
         saved = await updateProduct(apiUrl, productId, payload);
         await sendLocalNotification('UltronPC • Produto Atualizado', saved.name);
-        Alert.alert('Atualizado!', `${saved.name} foi atualizado no banco de dados.`);
+        Alert.alert('Atualizado!', `${saved.name} foi atualizado com sucesso.`);
       } else {
         saved = await createProduct(apiUrl, payload);
         await sendLocalNotification('UltronPC • Novo Equipamento', `${saved.name} cadastrado!`);
@@ -256,7 +256,7 @@ function UltronAppContent() {
       );
       Alert.alert(
         'Pedido Confirmado!',
-        `Pedido #${created.id} registrado com sucesso no banco de dados!`
+        `Pedido #${created.id} registrado com sucesso!`
       );
       await Promise.all([
         loadProducts(apiUrl, filters),

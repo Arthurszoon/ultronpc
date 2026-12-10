@@ -129,8 +129,8 @@ export default function ManageProductScreen({
           </Text>
           <Text style={styles.subtitle}>
             {isEditing
-              ? `Atualizando registro #${editingProduct.id} no SQLite`
-              : 'Novo produto salvo na API Flask + SQLite'}
+              ? `Editando produto #${editingProduct.id}`
+              : 'Preencha os dados do novo equipamento'}
           </Text>
         </View>
         {isEditing ? (
@@ -140,9 +140,8 @@ export default function ManageProductScreen({
         ) : null}
       </View>
 
-      {/* Camera & Gallery Native Integration */}
       <View style={styles.photoCard}>
-        <Text style={styles.sectionLabel}>Foto do Equipamento (Câmera Nativa / Galeria)</Text>
+        <Text style={styles.sectionLabel}>Foto do Equipamento</Text>
         {previewUri ? (
           <View style={styles.previewWrapper}>
             <Image source={{ uri: previewUri }} style={styles.previewImg} resizeMode="cover" />

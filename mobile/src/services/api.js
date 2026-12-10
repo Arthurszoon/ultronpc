@@ -131,7 +131,6 @@ export async function updateOrderStatus(baseUrl, id, status) {
   });
 }
 
-// External API #1: AwesomeAPI (USD-BRL live quote) with Frankfurter & backend fallback
 export async function fetchUsdBrlRate(baseUrl) {
   try {
     const resp = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL');
@@ -139,20 +138,18 @@ export async function fetchUsdBrlRate(baseUrl) {
       const data = await resp.json();
       const bid = parseFloat(data?.USDBRL?.bid);
       if (bid > 0) {
-        return { usd_brl: Number(bid.toFixed(2)), source: 'AwesomeAPI (Direto)' };
+        return { usd_brl: Number(bid.toFixed(2)), source: 'AwesomeAPI' };
       }
     }
   } catch {
-    // Fallback to backend proxy or Frankfurter
   }
 
   try {
     const backendData = await apiFetch(baseUrl, '/api/external/exchange-rate', { timeout: 5000 });
     if (backendData?.usd_brl) {
-      return { usd_brl: Number(backendData.usd_brl.toFixed(2)), source: backendData.source || 'Backend Proxy' };
+      return { usd_brl: Number(backendData.usd_brl.toFixed(2)), source: backendData.source || 'Servidor' };
     }
   } catch {
-    // Fallback to Frankfurter
   }
 
   try {
@@ -161,17 +158,15 @@ export async function fetchUsdBrlRate(baseUrl) {
       const data = await resp.json();
       const rate = parseFloat(data?.rates?.BRL);
       if (rate > 0) {
-        return { usd_brl: Number(rate.toFixed(2)), source: 'Frankfurter API' };
+        return { usd_brl: Number(rate.toFixed(2)), source: 'Frankfurter' };
       }
     }
   } catch {
-    // Ignore
   }
 
-  return { usd_brl: 5.85, source: 'Estimativa Offline' };
+  return { usd_brl: 5.85, source: 'Offline' };
 }
 
-// External API #2: ViaCEP address lookup
 export async function fetchAddressByCep(cep, baseUrl) {
   const digits = String(cep || '').replace(/\D/g, '');
   if (digits.length !== 8) {
@@ -191,14 +186,13 @@ export async function fetchAddressByCep(cep, baseUrl) {
         bairro: data.bairro || '',
         localidade: data.localidade || '',
         uf: data.uf || '',
-        source: 'ViaCEP (Direto)',
+        source: 'ViaCEP',
       };
     }
   } catch (err) {
     if (err.message && err.message.includes('não encontrado')) {
       throw err;
     }
-    // Try backend proxy as fallback
   }
 
   return apiFetch(baseUrl, `/api/external/cep/${digits}`);

@@ -83,7 +83,7 @@ export default function OrdersConfigScreen({
     if (!sent) {
       Alert.alert(
         'Notificação',
-        'No preview Web as notificações nativas são simuladas. No Expo Go no celular a notificação aparece na barra do sistema!'
+        'No navegador as notificações não são exibidas. Teste pelo Expo Go no celular.'
       );
     }
   };
@@ -94,7 +94,7 @@ export default function OrdersConfigScreen({
         <View>
           <Text style={styles.title}>Pedidos &amp; Sistema</Text>
           <Text style={styles.subtitle}>
-            Histórico persistido no SQLite • Atualização de status
+            Histórico e atualização de status
           </Text>
         </View>
         <TouchableOpacity
@@ -106,7 +106,6 @@ export default function OrdersConfigScreen({
         </TouchableOpacity>
       </View>
 
-      {/* Server Config & Native Resources Diagnostic Panel */}
       {showServerConfig ? (
         <View style={styles.configCard}>
           <Text style={styles.configTitle}>Conexão com Backend Flask</Text>
@@ -143,7 +142,7 @@ export default function OrdersConfigScreen({
 
           <View style={styles.nativeSummary}>
             <Text style={styles.nativeSummaryText}>
-              Armazenamento Local: {cartCount} itens no carrinho • {favoritesCount} favoritos
+              Carrinho salvo: {cartCount} itens • Favoritos: {favoritesCount}
             </Text>
           </View>
         </View>

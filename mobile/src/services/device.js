@@ -25,9 +25,6 @@ try {
   // Ignore on unsupported web environments
 }
 
-// ------------------------------------------------------------------
-// 1. Local Storage (AsyncStorage)
-// ------------------------------------------------------------------
 export async function loadCartStorage() {
   try {
     const raw = await AsyncStorage.getItem(CART_KEY);
@@ -82,9 +79,6 @@ export async function saveCouponStorage(code) {
   }
 }
 
-// ------------------------------------------------------------------
-// 2. Camera & Media Library (expo-image-picker)
-// ------------------------------------------------------------------
 export async function pickProductImage(mode = 'camera') {
   const options = {
     mediaTypes: ['images'],
@@ -115,9 +109,6 @@ export async function pickProductImage(mode = 'camera') {
   return asset.base64 ? `data:image/jpeg;base64,${asset.base64}` : asset.uri;
 }
 
-// ------------------------------------------------------------------
-// 3. Geolocation & Freight Calculation (expo-location)
-// ------------------------------------------------------------------
 function haversineKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const R = 6371;
@@ -168,9 +159,6 @@ export async function getLocationAndCalculateFreight() {
   };
 }
 
-// ------------------------------------------------------------------
-// 4. Local Notifications (expo-notifications)
-// ------------------------------------------------------------------
 export async function initNotificationsChannel() {
   if (Platform.OS === 'web') return false;
   try {
@@ -217,9 +205,6 @@ export async function sendLocalNotification(title, body) {
   }
 }
 
-// ------------------------------------------------------------------
-// 5. Motion Sensor / Accelerometer + Haptics (expo-sensors & expo-haptics)
-// ------------------------------------------------------------------
 export function subscribeShakeDetector(onShake) {
   if (Platform.OS === 'web') {
     return () => {};

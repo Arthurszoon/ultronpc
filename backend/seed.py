@@ -194,7 +194,6 @@ def seed_database(static_dir: str):
             created_products.append(product)
         db.session.flush()
 
-        # Create 1 sample order so the Orders tab demonstrates real persisted data right away
         if Order.query.count() == 0 and created_products:
             gpu = created_products[0]
             mouse = created_products[5]

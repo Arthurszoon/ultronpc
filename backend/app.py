@@ -14,7 +14,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "ultronpc.db")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
-# Simple in-memory cache for USD-BRL exchange rate (5 minutes)
+# Cache de 5 minutos para a cotacao USD-BRL
 _rate_cache = {"rate": None, "fetched_at": 0.0, "source": ""}
 
 
@@ -23,7 +23,7 @@ def create_app(test_config=None):
     db_uri_path = DB_PATH.replace("\\", "/")
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_uri_path}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB (for camera base64 photos)
+    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
     if test_config:
         app.config.update(test_config)
@@ -36,9 +36,6 @@ def create_app(test_config=None):
         if not app.config.get("TESTING"):
             seed_database(STATIC_DIR)
 
-    # ------------------------------------------------------------------
-    # Health & Diagnostics
-    # ------------------------------------------------------------------
     @app.get("/api/health")
     def health():
         return jsonify({
@@ -54,9 +51,6 @@ def create_app(test_config=None):
         products_dir = os.path.join(STATIC_DIR, "products")
         return send_from_directory(products_dir, filename)
 
-    # ------------------------------------------------------------------
-    # Products CRUD + Filtered Listing
-    # ------------------------------------------------------------------
     @app.get("/api/products")
     def list_products():
         query = Product.query
@@ -206,9 +200,6 @@ def create_app(test_config=None):
         db.session.commit()
         return jsonify({"deleted": True, "id": product_id})
 
-    # ------------------------------------------------------------------
-    # Orders CRUD + Filtering
-    # ------------------------------------------------------------------
     @app.get("/api/orders")
     def list_orders():
         query = Order.query
@@ -339,9 +330,6 @@ def create_app(test_config=None):
         db.session.commit()
         return jsonify(order.to_dict())
 
-    # ------------------------------------------------------------------
-    # External API Integrations (AwesomeAPI / Frankfurter & ViaCEP)
-    # ------------------------------------------------------------------
     @app.get("/api/external/exchange-rate")
     def get_exchange_rate():
         now = time.time()

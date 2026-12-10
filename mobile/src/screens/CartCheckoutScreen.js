@@ -38,7 +38,6 @@ export default function CartCheckoutScreen({
   const [loadingGps, setLoadingGps] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Native Motion Sensor (Accelerometer) for Shake-to-Win Coupon
   useEffect(() => {
     const unsubscribe = subscribeShakeDetector(async () => {
       if (couponCode !== 'ULTRON10') {
@@ -133,7 +132,7 @@ export default function CartCheckoutScreen({
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Carrinho &amp; Checkout</Text>
       <Text style={styles.subtitle}>
-        Salvo localmente • API ViaCEP • GPS Frete • Sensor Shake
+        Revise seus itens, calcule o frete e finalize a compra
       </Text>
 
       {/* Cart Items */}
@@ -194,7 +193,7 @@ export default function CartCheckoutScreen({
                 : 'Agite o Celular para Ganhar 10% OFF'}
             </Text>
             <Text style={styles.sensorSub}>
-              Recurso nativo: Acelerômetro detecta movimento físico do aparelho.
+              Agite o aparelho para desbloquear 10% de desconto na hora.
             </Text>
           </View>
         </View>
@@ -205,7 +204,6 @@ export default function CartCheckoutScreen({
         ) : null}
       </View>
 
-      {/* Customer & External ViaCEP + Native GPS */}
       <View style={styles.sectionCard}>
         <Text style={styles.sectionTitle}>Entrega &amp; Endereço</Text>
 
@@ -218,7 +216,7 @@ export default function CartCheckoutScreen({
           onChangeText={setCustomerName}
         />
 
-        <Text style={styles.label}>CEP (API Externa ViaCEP)</Text>
+        <Text style={styles.label}>CEP</Text>
         <View style={styles.cepRow}>
           <TextInput
             style={[styles.input, { flex: 1, marginBottom: 0 }]}
@@ -285,7 +283,7 @@ export default function CartCheckoutScreen({
           ) : (
             <>
               <Ionicons name="location" size={18} color={COLORS.primary} />
-              <Text style={styles.gpsBtnText}>Calcular Frete via GPS do Aparelho</Text>
+              <Text style={styles.gpsBtnText}>Calcular Frete pela Localização</Text>
             </>
           )}
         </TouchableOpacity>

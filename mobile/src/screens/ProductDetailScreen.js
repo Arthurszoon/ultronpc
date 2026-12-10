@@ -115,7 +115,7 @@ export default function ProductDetailScreen({
             <Text style={styles.priceLabel}>À vista no PIX ou Cartão</Text>
             <Text style={styles.priceBrl}>{formatBRL(product.price_brl)}</Text>
             <Text style={styles.priceUsd}>
-              Cotação em Dólar ({usdRateInfo.source}): {formatUSD(product.price_brl, usdRateInfo.usd_brl)}
+              Em dólar ({usdRateInfo.source}): {formatUSD(product.price_brl, usdRateInfo.usd_brl)}
             </Text>
           </View>
           <View style={[styles.stockBadge, outOfStock && styles.stockBadgeEmpty]}>
@@ -156,7 +156,7 @@ export default function ProductDetailScreen({
           <View style={styles.adminRow}>
             <TouchableOpacity style={styles.editBtn} onPress={() => onEdit(product)}>
               <Ionicons name="create-outline" size={18} color={COLORS.primary} />
-              <Text style={styles.editBtnText}>Editar no Banco</Text>
+              <Text style={styles.editBtnText}>Editar Produto</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.deleteBtn} onPress={confirmDelete}>

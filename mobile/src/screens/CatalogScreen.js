@@ -111,12 +111,11 @@ export default function CatalogScreen({
         </TouchableOpacity>
       </View>
 
-      {/* External API Live Quote Banner */}
       <TouchableOpacity style={styles.quoteBanner} onPress={onRefreshRate} activeOpacity={0.8}>
         <View style={styles.quoteLeft}>
           <Ionicons name="globe-outline" size={16} color={COLORS.primary} />
           <Text style={styles.quoteText}>
-            Cotação Externa USD/BRL:{' '}
+            Dólar hoje (USD/BRL):{' '}
             <Text style={styles.quoteHighlight}>R$ {usdRateInfo.usd_brl.toFixed(2)}</Text>
           </Text>
         </View>
