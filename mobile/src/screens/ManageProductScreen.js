@@ -161,7 +161,7 @@ export default function ManageProductScreen({
             style={styles.cameraBtn}
             onPress={() => handleCaptureImage('camera')}
           >
-            <Ionicons name="camera" size={18} color={COLORS.bg} />
+            <Ionicons name="camera" size={18} color={COLORS.onPrimary} />
             <Text style={styles.cameraBtnText}>Tirar Foto</Text>
           </TouchableOpacity>
 
@@ -268,7 +268,7 @@ export default function ManageProductScreen({
           value={featured}
           onValueChange={setFeatured}
           trackColor={{ false: COLORS.border, true: COLORS.primary }}
-          thumbColor={COLORS.text}
+          thumbColor={COLORS.surface}
         />
       </View>
 
@@ -278,10 +278,10 @@ export default function ManageProductScreen({
         onPress={handleSubmit}
       >
         {saving ? (
-          <ActivityIndicator color={COLORS.bg} />
+          <ActivityIndicator color={COLORS.onPrimary} />
         ) : (
           <>
-            <Ionicons name={isEditing ? 'save-outline' : 'add-circle'} size={20} color={COLORS.bg} />
+            <Ionicons name={isEditing ? 'save-outline' : 'add-circle'} size={20} color={COLORS.onPrimary} />
             <Text style={styles.submitBtnText}>
               {isEditing ? 'Atualizar Equipamento' : 'Cadastrar Equipamento'}
             </Text>
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: 'rgba(7,11,20,0.8)',
+    backgroundColor: 'rgba(255,255,255,0.95)',
     borderRadius: 14,
   },
   photoPlaceholder: {
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
   },
-  cameraBtnText: { color: COLORS.bg, fontWeight: '800', fontSize: 13 },
+  cameraBtnText: { color: COLORS.onPrimary, fontWeight: '800', fontSize: 13 },
   galleryBtn: {
     flex: 1,
     flexDirection: 'row',
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
   },
   catChipActive: { backgroundColor: COLORS.secondary, borderColor: COLORS.secondary },
   catChipText: { color: COLORS.textMuted, fontSize: 13, fontWeight: '600' },
-  catChipTextActive: { color: COLORS.text, fontWeight: '800' },
+  catChipTextActive: { color: COLORS.onPrimary, fontWeight: '800' },
   twoCols: { flexDirection: 'row', gap: 10 },
   switchRow: {
     flexDirection: 'row',
@@ -416,5 +416,5 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
   },
-  submitBtnText: { color: COLORS.bg, fontSize: 16, fontWeight: '900' },
+  submitBtnText: { color: COLORS.onPrimary, fontSize: 16, fontWeight: '900' },
 });

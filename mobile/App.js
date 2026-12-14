@@ -379,10 +379,11 @@ function UltronAppContent() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-      <StatusBar style="light" backgroundColor={COLORS.bg} />
+      <StatusBar style="dark" backgroundColor={COLORS.bg} />
       <View style={styles.screenArea}>{renderScreen()}</View>
 
       {!selectedProduct ? (
+        <View style={styles.tabBarOuter}>
         <View style={styles.tabBar}>
           {tabs.map((tab) => {
             const isActive = activeTab === tab.key;
@@ -414,6 +415,7 @@ function UltronAppContent() {
             );
           })}
         </View>
+        </View>
       ) : null}
     </SafeAreaView>
   );
@@ -429,12 +431,17 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: COLORS.bg },
-  screenArea: { flex: 1 },
-  tabBar: {
-    flexDirection: 'row',
+  screenArea: { flex: 1, width: '100%', maxWidth: 760, alignSelf: 'center' },
+  tabBarOuter: {
     backgroundColor: COLORS.surface,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
+  },
+  tabBar: {
+    flexDirection: 'row',
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
     paddingVertical: 8,
     paddingHorizontal: 6,
   },
@@ -446,7 +453,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -5,
     right: -10,
-    backgroundColor: COLORS.secondary,
+    backgroundColor: COLORS.danger,
     minWidth: 17,
     height: 17,
     borderRadius: 9,
@@ -454,5 +461,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  badgeText: { color: COLORS.text, fontSize: 10, fontWeight: '900' },
+  badgeText: { color: COLORS.onPrimary, fontSize: 10, fontWeight: '900' },
 });

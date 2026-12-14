@@ -117,49 +117,51 @@ def _generate_product_image(output_path: str, title: str, brand: str, tag: str, 
         return
 
     w, h = 640, 360
-    img = Image.new("RGB", (w, h), (11, 16, 29))
+    green = (22, 163, 74)
+    green_dark = (21, 128, 61)
+    img = Image.new("RGB", (w, h), (244, 247, 245))
     draw = ImageDraw.Draw(img)
 
-    # Subtle cyber grid
-    for x in range(0, w, 40):
-        draw.line([(x, 0), (x, h)], fill=(20, 30, 52), width=1)
-    for y in range(0, h, 40):
-        draw.line([(0, y), (w, y)], fill=(20, 30, 52), width=1)
-
-    # Accent diagonal bars & frame
-    draw.rectangle([(18, 18), (w - 18, h - 18)], outline=accent, width=3)
-    draw.rectangle([(18, 18), (34, h - 18)], fill=accent)
-    draw.rectangle([(w - 160, 36), (w - 36, 70)], fill=(22, 33, 58), outline=accent, width=2)
+    # Fundo claro com faixa verde suave no centro (cantos livres para os selos do app)
+    draw.rounded_rectangle([(40, 70), (w - 40, h - 70)], radius=24, fill=green)
+    draw.rounded_rectangle([(40, 77), (w - 40, h - 70)], radius=24, fill=(255, 255, 255))
 
     font_lg = ImageFont.load_default(size=28)
-    font_md = ImageFont.load_default(size=20)
+    font_md = ImageFont.load_default(size=18)
     font_sm = ImageFont.load_default(size=15)
 
-    draw.text((54, 42), brand.upper(), fill=accent, font=font_md)
-    draw.text((w - 148, 44), "ULTRONPC", fill=(226, 232, 240), font=font_sm)
+    def centered(y, text, font, fill):
+        tw = draw.textlength(text, font=font)
+        draw.text(((w - tw) / 2, y), text, fill=fill, font=font)
 
-    # Wrap product title cleanly
+    # Quebra do título em linhas
     words = title.split()
     lines = []
     current = ""
     for word in words:
         candidate = f"{current} {word}".strip()
-        if len(candidate) <= 28:
+        if len(candidate) <= 30:
             current = candidate
         else:
             lines.append(current)
             current = word
     if current:
         lines.append(current)
+    lines = lines[:2]
 
-    y_pos = 125
-    for line in lines[:3]:
-        draw.text((54, y_pos), line, fill=(248, 250, 252), font=font_lg)
-        y_pos += 38
+    centered(100, brand.upper(), font_md, green_dark)
+    y_pos = 134 if len(lines) > 1 else 152
+    for line in lines:
+        centered(y_pos, line, font_lg, (15, 23, 42))
+        y_pos += 36
 
-    # Bottom pill tag
-    draw.rounded_rectangle([(54, h - 84), (340, h - 42)], radius=10, fill=(22, 33, 58), outline=accent, width=2)
-    draw.text((70, h - 72), tag, fill=accent, font=font_md)
+    # Etiqueta inferior
+    tag = tag.replace("•", "|")  # a fonte padrão não tem o caractere "•"
+    tw = draw.textlength(tag, font=font_sm)
+    pill_w = tw + 36
+    x0 = (w - pill_w) / 2
+    draw.rounded_rectangle([(x0, 230), (x0 + pill_w, 262)], radius=16, fill=(220, 252, 231))
+    draw.text((x0 + 18, 238), tag, fill=green_dark, font=font_sm)
 
     img.save(output_path, format="PNG")
 

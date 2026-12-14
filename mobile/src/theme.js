@@ -1,16 +1,22 @@
 export const COLORS = {
-  bg: '#070B14',
-  surface: '#0F172A',
-  surfaceAlt: '#162038',
-  border: '#233252',
-  primary: '#00E5FF',     // Neon Cyber Cyan
-  secondary: '#A855F7',   // Electric Purple
-  success: '#10B981',     // Emerald
-  warning: '#F59E0B',     // Amber
-  danger: '#F43F5E',      // Crimson
-  text: '#F8FAFC',
-  textMuted: '#94A3B8',
-  textDim: '#64748B',
+  bg: '#F4F7F5',          // Fundo geral (branco levemente esverdeado)
+  surface: '#FFFFFF',     // Cards e barras
+  surfaceAlt: '#EEF5F0',  // Campos, chips inativos
+  border: '#D5E3DA',
+  primary: '#16A34A',     // Verde principal
+  primaryDark: '#15803D',
+  primarySoft: '#DCFCE7', // Verde bem claro para destaques
+  secondary: '#0F766E',   // Verde-petróleo
+  info: '#2563EB',
+  success: '#15803D',
+  warning: '#B45309',
+  warningSoft: '#FEF3C7',
+  danger: '#DC2626',
+  dangerSoft: '#FEE2E2',
+  text: '#0F172A',
+  textMuted: '#475569',
+  textDim: '#94A3B8',
+  onPrimary: '#FFFFFF',   // Texto/ícones sobre botões verdes
 };
 
 export const CATEGORIES = [

@@ -22,7 +22,7 @@ function statusColor(status) {
     case 'Entregue':
       return COLORS.success;
     case 'Enviado':
-      return COLORS.primary;
+      return COLORS.info;
     case 'Em Separação':
       return COLORS.secondary;
     case 'Cancelado':
@@ -128,7 +128,7 @@ export default function OrdersConfigScreen({
               onPress={handleSaveAndTest}
             >
               {testingHealth ? (
-                <ActivityIndicator size="small" color={COLORS.bg} />
+                <ActivityIndicator size="small" color={COLORS.onPrimary} />
               ) : (
                 <Text style={styles.saveUrlBtnText}>Salvar e Testar API</Text>
               )}
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  saveUrlBtnText: { color: COLORS.bg, fontWeight: '900', fontSize: 13 },
+  saveUrlBtnText: { color: COLORS.onPrimary, fontWeight: '900', fontSize: 13 },
   notifBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   chipText: { color: COLORS.textMuted, fontSize: 12, fontWeight: '600' },
-  chipTextActive: { color: COLORS.bg, fontWeight: '800' },
+  chipTextActive: { color: COLORS.onPrimary, fontWeight: '800' },
   orderCard: {
     backgroundColor: COLORS.surface,
     borderRadius: 14,
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
   },
-  advanceBtnText: { color: COLORS.text, fontSize: 11, fontWeight: '800' },
+  advanceBtnText: { color: COLORS.onPrimary, fontSize: 11, fontWeight: '800' },
   cancelOrderBtn: {
     width: 32,
     height: 32,

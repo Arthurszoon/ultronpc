@@ -1,7 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 
 const API_URL_STORAGE_KEY = '@ultronpc_api_url';
-export const DEFAULT_API_URL = 'http://192.168.1.253:5000';
+// Usa automaticamente o IP do PC que está rodando o Expo (mesmo PC do Flask).
+function detectDefaultApiUrl() {
+  const hostUri = Constants?.expoConfig?.hostUri || Constants?.manifest2?.extra?.expoGo?.debuggerHost || '';
+  const host = hostUri.split(':')[0];
+  return host ? `http://${host}:5000` : 'http://192.168.1.253:5000';
+}
+export const DEFAULT_API_URL = detectDefaultApiUrl();
 
 export function normalizeBaseUrl(url) {
   if (!url) return DEFAULT_API_URL;

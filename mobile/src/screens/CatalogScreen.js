@@ -59,7 +59,7 @@ function ProductThumb({ uri, category }) {
     <Image
       source={{ uri }}
       style={styles.cardImage}
-      resizeMode="cover"
+      resizeMode="contain"
       onError={() => setFailed(true)}
     />
   );
@@ -90,7 +90,7 @@ export default function CatalogScreen({
       <View style={styles.topRow}>
         <View style={styles.brandRow}>
           <View style={styles.logoBadge}>
-            <MaterialCommunityIcons name="robot-angry-outline" size={24} color={COLORS.bg} />
+            <MaterialCommunityIcons name="robot-angry-outline" size={24} color={COLORS.onPrimary} />
           </View>
           <View>
             <Text style={styles.brandTitle}>
@@ -148,7 +148,7 @@ export default function CatalogScreen({
           <Ionicons
             name="options-outline"
             size={20}
-            color={showAdvanced ? COLORS.bg : COLORS.primary}
+            color={showAdvanced ? COLORS.onPrimary : COLORS.primary}
           />
         </TouchableOpacity>
       </View>
@@ -283,13 +283,13 @@ export default function CatalogScreen({
               <Ionicons
                 name={isFav ? 'heart' : 'heart-outline'}
                 size={20}
-                color={isFav ? COLORS.danger : COLORS.text}
+                color={isFav ? COLORS.danger : COLORS.textMuted}
               />
             </TouchableOpacity>
           </View>
           {item.featured ? (
             <View style={styles.featuredBadge}>
-              <Ionicons name="flash" size={12} color={COLORS.bg} />
+              <Ionicons name="flash" size={12} color={COLORS.onPrimary} />
               <Text style={styles.featuredText}>DESTAQUE</Text>
             </View>
           ) : null}
@@ -323,7 +323,7 @@ export default function CatalogScreen({
               <Ionicons
                 name={outOfStock ? 'close-circle-outline' : 'cart-outline'}
                 size={18}
-                color={outOfStock ? COLORS.textDim : COLORS.bg}
+                color={outOfStock ? COLORS.textDim : COLORS.onPrimary}
               />
               <Text style={[styles.addBtnText, outOfStock && { color: COLORS.textDim }]}>
                 {outOfStock ? 'Indisponível' : 'Adicionar'}
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 12,
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1, marginRight: 10 },
   logoBadge: {
     width: 40,
     height: 40,
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandTitle: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '900',
     color: COLORS.text,
     letterSpacing: 1.2,
@@ -419,7 +419,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: '#164E63',
+    borderColor: COLORS.border,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -471,7 +471,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   chipText: { color: COLORS.textMuted, fontSize: 13, fontWeight: '600' },
-  chipTextActive: { color: COLORS.bg, fontWeight: '800' },
+  chipTextActive: { color: COLORS.onPrimary, fontWeight: '800' },
   advancedBox: {
     backgroundColor: COLORS.surface,
     borderRadius: 14,
@@ -508,12 +508,12 @@ const styles = StyleSheet.create({
   },
   miniChipActive: { backgroundColor: COLORS.secondary, borderColor: COLORS.secondary },
   miniChipText: { color: COLORS.textMuted, fontSize: 12 },
-  miniChipTextActive: { color: COLORS.text, fontWeight: '700' },
+  miniChipTextActive: { color: COLORS.onPrimary, fontWeight: '700' },
   errorBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#291D09',
+    backgroundColor: COLORS.warningSoft,
     borderWidth: 1,
     borderColor: COLORS.warning,
     borderRadius: 12,
@@ -526,13 +526,18 @@ const styles = StyleSheet.create({
   resultsText: { color: COLORS.textDim, fontSize: 12, fontWeight: '600' },
   card: {
     backgroundColor: COLORS.surface,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
     marginBottom: 14,
     overflow: 'hidden',
   },
-  imageWrapper: { position: 'relative', height: 165, backgroundColor: COLORS.surfaceAlt },
+  imageWrapper: { position: 'relative', width: '100%', aspectRatio: 16 / 9, backgroundColor: COLORS.surfaceAlt },
   cardImage: { width: '100%', height: '100%' },
   thumbFallback: {
     flex: 1,
@@ -552,19 +557,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   catBadge: {
-    backgroundColor: 'rgba(7, 11, 20, 0.85)',
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     borderWidth: 1,
     borderColor: COLORS.primary,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
   },
-  catBadgeText: { color: COLORS.primary, fontSize: 11, fontWeight: '700' },
+  catBadgeText: { color: COLORS.primaryDark, fontSize: 11, fontWeight: '700' },
   favBtn: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: 'rgba(7, 11, 20, 0.85)',
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -580,7 +585,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: 8,
   },
-  featuredText: { color: COLORS.bg, fontSize: 10, fontWeight: '900' },
+  featuredText: { color: COLORS.onPrimary, fontSize: 10, fontWeight: '900' },
   cardBody: { padding: 14 },
   brandTag: { color: COLORS.secondary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
   productName: { color: COLORS.text, fontSize: 17, fontWeight: '800', marginTop: 3 },
@@ -591,7 +596,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'space-between',
   },
-  priceBrl: { color: COLORS.primary, fontSize: 20, fontWeight: '900' },
+  priceBrl: { color: COLORS.primaryDark, fontSize: 20, fontWeight: '900' },
   priceUsd: { color: COLORS.textMuted, fontSize: 12, marginTop: 1 },
   stockText: { color: COLORS.success, fontSize: 11, fontWeight: '700', marginTop: 3 },
   addBtn: {
@@ -604,7 +609,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   addBtnDisabled: { backgroundColor: COLORS.surfaceAlt, borderWidth: 1, borderColor: COLORS.border },
-  addBtnText: { color: COLORS.bg, fontWeight: '800', fontSize: 13 },
+  addBtnText: { color: COLORS.onPrimary, fontWeight: '800', fontSize: 13 },
   emptyBox: { paddingVertical: 50, alignItems: 'center', gap: 12 },
   emptyText: { color: COLORS.textMuted, fontSize: 14, textAlign: 'center' },
 });

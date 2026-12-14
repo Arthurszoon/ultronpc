@@ -232,7 +232,7 @@ export default function CartCheckoutScreen({
             onPress={handleLookupCep}
           >
             {loadingCep ? (
-              <ActivityIndicator size="small" color={COLORS.bg} />
+              <ActivityIndicator size="small" color={COLORS.onPrimary} />
             ) : (
               <Text style={styles.cepBtnText}>Buscar CEP</Text>
             )}
@@ -323,10 +323,10 @@ export default function CartCheckoutScreen({
           onPress={handleCheckout}
         >
           {submitting ? (
-            <ActivityIndicator color={COLORS.bg} />
+            <ActivityIndicator color={COLORS.onPrimary} />
           ) : (
             <>
-              <Ionicons name="checkmark-circle" size={20} color={COLORS.bg} />
+              <Ionicons name="checkmark-circle" size={20} color={COLORS.onPrimary} />
               <Text style={styles.checkoutBtnText}>Finalizar Pedido</Text>
             </>
           )}
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   qtyText: { color: COLORS.text, fontWeight: '800', minWidth: 18, textAlign: 'center' },
   removeBtn: { padding: 4 },
   sensorCard: {
-    backgroundColor: '#1B1130',
+    backgroundColor: COLORS.primarySoft,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: COLORS.secondary,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     alignItems: 'center',
   },
-  shakeTestText: { color: COLORS.text, fontSize: 12, fontWeight: '800' },
+  shakeTestText: { color: COLORS.onPrimary, fontSize: 12, fontWeight: '800' },
   label: { color: COLORS.textMuted, fontSize: 12, fontWeight: '700', marginBottom: 6 },
   input: {
     backgroundColor: COLORS.surfaceAlt,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cepBtnText: { color: COLORS.bg, fontWeight: '800', fontSize: 13 },
+  cepBtnText: { color: COLORS.onPrimary, fontWeight: '800', fontSize: 13 },
   twoCols: { flexDirection: 'row', gap: 10 },
   gpsBtn: {
     flexDirection: 'row',
@@ -463,5 +463,5 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
   },
-  checkoutBtnText: { color: COLORS.bg, fontSize: 16, fontWeight: '900' },
+  checkoutBtnText: { color: COLORS.onPrimary, fontSize: 16, fontWeight: '900' },
 });

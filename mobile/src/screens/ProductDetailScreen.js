@@ -82,7 +82,7 @@ export default function ProductDetailScreen({
             <Image
               source={{ uri: imgUri }}
               style={styles.heroImage}
-              resizeMode="cover"
+              resizeMode="contain"
               onError={() => setImgError(true)}
             />
           ) : (
@@ -102,7 +102,7 @@ export default function ProductDetailScreen({
           </View>
           {product.featured ? (
             <View style={styles.pillFeatured}>
-              <Ionicons name="flash" size={12} color={COLORS.bg} />
+              <Ionicons name="flash" size={12} color={COLORS.onPrimary} />
               <Text style={styles.pillFeaturedText}>DESTAQUE</Text>
             </View>
           ) : null}
@@ -146,7 +146,7 @@ export default function ProductDetailScreen({
             <Ionicons
               name="cart"
               size={20}
-              color={outOfStock ? COLORS.textDim : COLORS.bg}
+              color={outOfStock ? COLORS.textDim : COLORS.onPrimary}
             />
             <Text style={[styles.primaryCtaText, outOfStock && { color: COLORS.textDim }]}>
               {outOfStock ? 'Produto Esgotado' : 'Adicionar ao Carrinho'}
@@ -193,7 +193,8 @@ const styles = StyleSheet.create({
   navTitle: { color: COLORS.text, fontSize: 16, fontWeight: '800', flex: 1, textAlign: 'center' },
   scrollContent: { padding: 16, paddingBottom: 40 },
   heroBox: {
-    height: 210,
+    width: '100%',
+    aspectRatio: 16 / 9,
     borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: COLORS.surface,
@@ -232,7 +233,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 8,
   },
-  pillFeaturedText: { color: COLORS.bg, fontSize: 11, fontWeight: '900' },
+  pillFeaturedText: { color: COLORS.onPrimary, fontSize: 11, fontWeight: '900' },
   title: { color: COLORS.text, fontSize: 22, fontWeight: '900', marginBottom: 14 },
   priceCard: {
     flexDirection: 'row',
@@ -249,14 +250,14 @@ const styles = StyleSheet.create({
   priceBrl: { color: COLORS.primary, fontSize: 26, fontWeight: '900', marginTop: 2 },
   priceUsd: { color: COLORS.textMuted, fontSize: 12, marginTop: 4 },
   stockBadge: {
-    backgroundColor: '#052E2B',
+    backgroundColor: COLORS.primarySoft,
     borderWidth: 1,
     borderColor: COLORS.success,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 10,
   },
-  stockBadgeEmpty: { backgroundColor: '#2A0B14', borderColor: COLORS.danger },
+  stockBadgeEmpty: { backgroundColor: COLORS.dangerSoft, borderColor: COLORS.danger },
   stockBadgeText: { color: COLORS.success, fontSize: 12, fontWeight: '800' },
   sectionCard: {
     backgroundColor: COLORS.surface,
@@ -279,7 +280,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   primaryCtaDisabled: { backgroundColor: COLORS.surfaceAlt, borderWidth: 1, borderColor: COLORS.border },
-  primaryCtaText: { color: COLORS.bg, fontSize: 16, fontWeight: '900' },
+  primaryCtaText: { color: COLORS.onPrimary, fontSize: 16, fontWeight: '900' },
   adminRow: { flexDirection: 'row', gap: 10 },
   editBtn: {
     flex: 1,
@@ -310,5 +311,5 @@ const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.bg },
   emptyText: { color: COLORS.textMuted, marginBottom: 12 },
   backBtn: { backgroundColor: COLORS.primary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 8 },
-  backBtnText: { color: COLORS.bg, fontWeight: '800' },
+  backBtnText: { color: COLORS.onPrimary, fontWeight: '800' },
 });
