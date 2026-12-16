@@ -340,7 +340,8 @@ export default function CatalogScreen({
       <FlatList
         data={products}
         keyExtractor={(item) => String(item.id)}
-        ListHeaderComponent={renderHeader}
+        ListHeaderComponent={renderHeader()}
+        keyboardShouldPersistTaps="handled"
         renderItem={renderProduct}
         contentContainerStyle={styles.listContent}
         refreshControl={

@@ -129,7 +129,7 @@ export default function CartCheckoutScreen({
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Carrinho &amp; Checkout</Text>
       <Text style={styles.subtitle}>
         Revise seus itens, calcule o frete e finalize a compra

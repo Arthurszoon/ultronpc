@@ -254,7 +254,8 @@ export default function OrdersConfigScreen({
       <FlatList
         data={orders}
         keyExtractor={(item) => String(item.id)}
-        ListHeaderComponent={renderHeader}
+        ListHeaderComponent={renderHeader()}
+        keyboardShouldPersistTaps="handled"
         renderItem={renderOrder}
         refreshing={loading}
         onRefresh={onRefreshOrders}

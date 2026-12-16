@@ -121,7 +121,7 @@ export default function ManageProductScreen({
   const previewUri = resolveImageUrl(imageUrl, apiUrl);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <View style={styles.headerRow}>
         <View>
           <Text style={styles.title}>
